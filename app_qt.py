@@ -55,6 +55,7 @@ from core.customization import (
 from core.sprites import SPRITE_ENGINE
 from core.office_sprites import OFFICE_SPRITES
 from core.dialogs_qt import CharacterCreatorDialog, OfficeBuilderDock, UsagePopupDialog
+from core.updater import schedule_update_check
 
 
 STATION_LABELS: Dict[str, Tuple[str, str]] = {
@@ -1440,6 +1441,7 @@ def run_desktop_app(brain_dir: Optional[str] = None):
 
     win = PixelAgentsWindow(brain_dir=brain_dir)
     win.show()
+    schedule_update_check(win)
     sys.exit(app.exec())
 
 

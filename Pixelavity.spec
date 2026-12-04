@@ -10,6 +10,7 @@ datas += collect_data_files('PyQt6', includes=['Qt6/plugins/platforms/*', 'Qt6/p
 
 binaries = []
 hiddenimports = [
+    'core.updater',
     'core',
     'core.watcher',
     'core.server',
@@ -36,6 +37,9 @@ for dll in vc_dlls:
     dll_path = os.path.join(sys32, dll)
     if os.path.exists(dll_path):
         binaries.append((dll_path, '.'))
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     ['main.py'],
